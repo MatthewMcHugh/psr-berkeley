@@ -1,0 +1,89 @@
+/* PSR @ Berkeley styles. Colors match the main PSR site. */
+:root {
+  --bg: #000;
+  --surface: #0a0a0a;
+  --text: #fff;
+  --muted: #b7b7b7;
+  --gold: #f1c232;
+  --line: rgba(255, 255, 255, 0.16);
+  --display: "Special Elite", monospace;
+  --heading: "Archivo", "Arial Narrow", sans-serif;
+  --mono: "Courier Prime", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  line-height: 1.6;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+a { color: inherit; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; border-bottom: 1px solid #fff; background: #000;
+  position: sticky; top: 0; z-index: 10;
+}
+.logo { height: 40px; display: block; }
+.topbar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.topbar nav a { text-decoration: none; font-size: 14px; }
+.topbar nav a:hover { color: var(--gold); }
+
+.hero { text-align: center; padding: 72px 24px 64px; position: relative; }
+.campanile { height: 120px; opacity: 0.9; }
+.kicker {
+  font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin: 16px 0 0;
+}
+h1 { font-family: var(--display); font-size: clamp(56px, 12vw, 120px); font-weight: 400; margin: 0; line-height: 1; }
+.tagline { color: var(--muted); max-width: 46ch; margin: 18px auto 0; }
+
+.buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.btn {
+  font-family: var(--mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  text-decoration: none; padding: 12px 20px; font-size: 14px; border: 1px solid #fff;
+}
+.btn.solid { background: var(--gold); color: #000; border-color: var(--gold); }
+.btn.outline:hover { background: #fff; color: #000; }
+
+.marquee {
+  background: var(--gold); color: #000; font-weight: 700; font-size: 14px;
+  letter-spacing: 0.1em; white-space: nowrap; overflow: hidden; padding: 8px 0;
+}
+.marquee span { display: inline-block; animation: scroll 30s linear infinite; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.section { max-width: 1000px; margin: 0 auto; padding: 64px 24px; border-bottom: 1px solid var(--line); }
+.section > p { color: var(--muted); max-width: 60ch; }
+h2 {
+  font-family: var(--heading); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 5vw, 44px); margin: 0 0 20px;
+}
+#join { text-align: center; }
+#join > p { margin: 0 auto; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card, .person { border: 1px solid #fff; background: var(--surface); padding: 20px; }
+.card h3, .person h3 { font-family: var(--heading); text-transform: uppercase; margin: 6px 0; font-size: 18px; }
+.card p, .person p { margin: 0; color: var(--muted); font-size: 14px; }
+.date, .role { color: var(--gold) !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px !important; }
+.link { display: inline-block; margin-top: 12px; color: var(--gold); font-weight: 700; text-decoration: none; }
+
+footer { text-align: center; padding: 48px 24px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--gold); }
+.star { height: 36px; }
+
+@media (max-width: 600px) {
+  .topbar { flex-direction: column; gap: 10px; }
+  .marquee span { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee span { animation: none; }
+}
