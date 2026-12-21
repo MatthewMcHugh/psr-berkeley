@@ -6,6 +6,10 @@ It's a plain website: `index.html` (the words), `styles.css` (the look) and `ima
 
 ## How to edit
 
+**With code tools:** clone the repo, edit, and push to `main`. It deploys automatically. See `CLAUDE.md` for structure and rules (Claude Code reads it automatically).
+
+**In the browser:**
+
 1. Open `index.html` on GitHub and click the **pencil icon** (Edit this file).
 2. Look for the `EDIT:` comments. Change the text between the tags.
    - New show: copy a whole `<div class="card"> ... </div>` block and change it.
