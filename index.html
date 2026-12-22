@@ -52,7 +52,31 @@
     </div>
   </section>
 
-  <div class="marquee"><span>RIDE THE BUS · SCENES FIRST · BERKELEY + BEYOND · GOT MUSIC? · RIDE THE BUS · SCENES FIRST · BERKELEY + BEYOND · GOT MUSIC? ·</span></div>
+  <div class="marquee" role="img" aria-label="RIDE THE BUS · SCENES FIRST · BERKELEY + BEYOND · GOT MUSIC? ·">
+    <span aria-hidden="true">RIDE THE BUS · SCENES FIRST · BERKELEY + BEYOND · GOT MUSIC? · RIDE THE BUS · SCENES FIRST · BERKELEY + BEYOND · GOT MUSIC? ·</span>
+  </div>
+  <script>
+    // Build two identical halves, each wide enough to cover the entire bar.
+    (() => {
+      const marquee = document.querySelector('.marquee');
+      const track = marquee.querySelector('span');
+      const unit = marquee.getAttribute('aria-label') + '\u00a0';
+
+      function fillMarquee() {
+        track.textContent = unit;
+        const unitWidth = track.getBoundingClientRect().width;
+        if (!unitWidth) return;
+        const count = Math.max(1, Math.ceil(marquee.clientWidth / unitWidth) + 1);
+        track.textContent = unit.repeat(count * 2);
+        // Keep the original scrolling speed even on wide screens.
+        track.style.animationDuration = (30 * count) + 's';
+      }
+
+      fillMarquee();
+      if (document.fonts) document.fonts.ready.then(fillMarquee);
+      new ResizeObserver(fillMarquee).observe(marquee);
+    })();
+  </script>
 
   <!-- ===== ABOUT ===== -->
   <section class="section" id="about">
